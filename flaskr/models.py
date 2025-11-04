@@ -23,6 +23,8 @@ class Blog(db.Model):
 
         if not self.body or self.body.strip() == "":
             errors.append("本文を入力してください。")
+        elif len(self.body.strip()) > 100:
+            errors.append("本文は100文字以内で入力してください。")
 
         if not self.user_name or self.user_name.strip() == "":
             errors.append("投稿者名を入力してください。")

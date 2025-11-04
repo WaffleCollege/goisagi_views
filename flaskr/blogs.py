@@ -19,22 +19,20 @@ def create():
         body = request.form['body']
         user_name = request.form['user_name']
 
-        # Blogインスタンスを作成
+        # DBへ保存
         new_blog = Blog(title=title, body=body, user_name=user_name)
-        # バリデーションを実行
         errors = new_blog.validate()
 
-        # エラーがあればフォームに戻して表示する
         if errors:
-            # エラーのリストの要素一つずつをflushに入れている
             for e in errors:
                 flash(e, 'error')
             return render_template('blogs/new.html', title=title, body=body, user_name=user_name)
-        # DBへ保存
+
         db.session.add(new_blog)
         db.session.commit()
 
         # 保存後、詳細ページへリダイレクト
+        flash('投稿が完了しました！', 'success')   
         return redirect(url_for('blogs.detail', blog_id=new_blog.id))
 
     # blogs/new.htmlをテンプレートとしてHTMLを組み立てる

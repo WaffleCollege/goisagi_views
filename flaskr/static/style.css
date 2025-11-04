@@ -11,3 +11,12 @@ header {
   padding: 10px 0;
   text-align: center;
 }
+
+/* Flash message styles */
+.error {
+  color: red;
+}
+
+.success {
+  color: green;
+}
